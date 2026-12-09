@@ -11,18 +11,20 @@ on:
         required: true
         default: "2027.1.1"
 
-permissions:
-  contents: write
-
 jobs:
   release:
     if: ${{ !github.event.deleted }}
     runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.sha }}
           persist-credentials: false
 
       - name: Verify release version
@@ -33,8 +35,8 @@ jobs:
           if (-not $version.Success) {
             throw 'Could not read VERSION_STRING from SpaceRuleset.cs.'
           }
-          if ($env:GITHUB_REF_NAME -cne $version.Groups[1].Value) {
-            throw "Tag $env:GITHUB_REF_NAME does not match VERSION_STRING $($version.Groups[1].Value)."
+          if ($env:RELEASE_TAG -cne $version.Groups[1].Value) {
+            throw "Tag $env:RELEASE_TAG does not match VERSION_STRING $($version.Groups[1].Value)."
           }
 
       - name: Setup .NET
@@ -51,9 +53,57 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         working-directory: osu.Game.Rulesets.Space/bin/Release/net10.0
         run: >-
-          gh release create $env:GITHUB_REF_NAME
+          gh release create $env:RELEASE_TAG
           osu.Game.Rulesets.Space.dll
           osu.Game.Rulesets.Space.pdb
           --verify-tag
-          --title $env:GITHUB_REF_NAME
+          --title $env:RELEASE_TAG
           --generate-notes
+          --latest=${{ github.event_name == 'push' }}
+
+  update-feed:
+    if: ${{ github.event_name == 'push' }}
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Update version in update.json
+        shell: pwsh
+        working-directory: gh-pages
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $feed = Get-Content -Raw update.json | ConvertFrom-Json -AsHashtable
+          if ($feed.version -ceq $env:GITHUB_REF_NAME) {
+            Write-Output 'The update feed already has this version.'
+            return
+          }
+          $feed.version = $env:GITHUB_REF_NAME
+          $feed | ConvertTo-Json -Depth 100 | Set-Content -Encoding utf8 update.json
+          git add -- update.json
+          git -c 'user.name=github-actions[bot]' -c 'user.email=41898282+github-actions[bot]@users.noreply.github.com' commit -m "Update release feed to $env:GITHUB_REF_NAME"
+          git push origin HEAD:refs/heads/gh-pages
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: gh-pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
