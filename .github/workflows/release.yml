@@ -1,0 +1,59 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release"
+        required: true
+        default: "2027.1.1"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: ${{ !github.event.deleted }}
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Verify release version
+        shell: pwsh
+        run: |
+          $source = Get-Content -Raw 'osu.Game.Rulesets.Space/SpaceRuleset.cs'
+          $version = [regex]::Match($source, 'public const string VERSION_STRING = "([0-9]+\.[0-9]+\.[0-9]+)";')
+          if (-not $version.Success) {
+            throw 'Could not read VERSION_STRING from SpaceRuleset.cs.'
+          }
+          if ($env:GITHUB_REF_NAME -cne $version.Groups[1].Value) {
+            throw "Tag $env:GITHUB_REF_NAME does not match VERSION_STRING $($version.Groups[1].Value)."
+          }
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build osu.Game.Rulesets.Space.sln --configuration Release
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: osu.Game.Rulesets.Space/bin/Release/net10.0
+        run: >-
+          gh release create $env:GITHUB_REF_NAME
+          osu.Game.Rulesets.Space.dll
+          osu.Game.Rulesets.Space.pdb
+          --verify-tag
+          --title $env:GITHUB_REF_NAME
+          --generate-notes
