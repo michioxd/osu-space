@@ -242,13 +242,8 @@ namespace osu.Game.Rulesets.Space.Objects.Drawables
                 glowPiece.Size = new Vector2(mul);
                 glowPiece.InnerPortion = 1f / mul;
                 glowPiece.Colour = ((Color4)content.Colour).Opacity(0.5f);
-                glowPiece.Alpha = 1f;
 
                 updateGlowCornerRadius();
-            }
-            else
-            {
-                glowPiece.Alpha = 0f;
             }
         }
 
@@ -281,6 +276,7 @@ namespace osu.Game.Rulesets.Space.Objects.Drawables
 
             bool showSkinned = useSkinHitCircle.Value && skinnedHitCircle.Drawable is Sprite;
             content.Alpha = showSkinned ? 0 : 1;
+            glowPiece.Alpha = !showSkinned && glow.Value && glowStrength.Value > 0 ? 1 : 0;
             skinnedHitCircle.Alpha = showSkinned ? 1 : 0;
             skinnedHitCircleText.Alpha = showSkinned ? 1 : 0;
 

@@ -235,7 +235,9 @@ namespace osu.Game.Rulesets.Space.Edit
             {
                 dialogOverlay.Push(
                     new ConfirmDialog(
-                        "This feature is experimental. Use at your own risk. Continue?",
+                        SpaceStrings.Get(
+                            "This feature is experimental. Use at your own risk. Continue?"
+                        ),
                         onConfirm
                     )
                 );

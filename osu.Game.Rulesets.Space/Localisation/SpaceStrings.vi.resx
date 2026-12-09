@@ -300,4 +300,7 @@
   <data name="Direct save failed: {0}">
     <value>Không thể lưu trực tiếp: {0}</value>
   </data>
+  <data name="This feature is experimental. Use at your own risk. Continue?">
+    <value>Đây là tính năng thử nghiệm. Bạn tự chịu rủi ro khi sử dụng. Tiếp tục?</value>
+  </data>
 </root>

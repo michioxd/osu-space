@@ -300,4 +300,7 @@
   <data name="Direct save failed: {0}">
     <value>Échec de la sauvegarde directe : {0}</value>
   </data>
+  <data name="This feature is experimental. Use at your own risk. Continue?">
+    <value>Cette fonctionnalité est expérimentale. Utilisez-la à vos risques et périls. Continuer ?</value>
+  </data>
 </root>

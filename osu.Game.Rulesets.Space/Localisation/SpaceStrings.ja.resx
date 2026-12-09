@@ -300,4 +300,7 @@
   <data name="Direct save failed: {0}">
     <value>直接保存できませんでした：{0}</value>
   </data>
+  <data name="This feature is experimental. Use at your own risk. Continue?">
+    <value>この機能は試験的なものです。自己責任でご利用ください。続行しますか？</value>
+  </data>
 </root>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using osu.Framework.Allocation;
+using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
@@ -15,7 +16,6 @@ using osu.Game.Input.Bindings;
 using osu.Game.Overlays;
 using osu.Game.Overlays.Settings;
 using osu.Game.Rulesets.Space.Localisation;
-using osu.Game.Screens.OnlinePlay.Match.Components;
 using osuTK;
 using osuTK.Input;
 
@@ -99,7 +99,7 @@ namespace osu.Game.Rulesets.Space.Edit
                             RowDimensions = new[]
                             {
                                 new Dimension(GridSizeMode.AutoSize),
-                                new Dimension(GridSizeMode.Relative, 0.68f),
+                                new Dimension(GridSizeMode.Distributed),
                                 new Dimension(GridSizeMode.AutoSize),
                             },
                             Content = new[]
@@ -238,56 +238,57 @@ namespace osu.Game.Rulesets.Space.Edit
                 );
             }
 
-            List<Drawable> actionButtons = new List<Drawable>();
-
-            actionButtons.Add(
-                new PurpleRoundedButton
-                {
-                    Anchor = Anchor.Centre,
-                    Origin = Anchor.Centre,
-                    Width = 80,
-                    Text = SpaceStrings.Get("Cancel"),
-                    Action = Hide,
-                }
-            );
-
-            saveButton = new RoundedButton
+            var cancelButton = new PickerButton(secondary: true)
             {
-                Anchor = Anchor.Centre,
-                Origin = Anchor.Centre,
-                Width = 80,
+                Text = SpaceStrings.Get("Cancel"),
+                Action = Hide,
+            };
+
+            saveButton = new PickerButton
+            {
                 Text = isImport ? SpaceStrings.Get("Import") : SpaceStrings.Get("Save"),
                 Action = confirmSelection,
                 Enabled = { Value = false },
             };
-            actionButtons.Add(saveButton);
 
-            if (!isImport && (showDirectSaveButtonProvider?.Invoke() ?? false))
+            var columns = new[] { new Dimension(), new Dimension(GridSizeMode.Absolute, 10) };
+            Drawable[] buttons = { cancelButton, null, saveButton };
+            bool showDirectSave = !isImport && (showDirectSaveButtonProvider?.Invoke() ?? false);
+
+            if (showDirectSave)
             {
-                actionButtons.Add(
-                    new PurpleRoundedButton
+                var directSaveButton = new PickerButton(secondary: true)
+                {
+                    Text = SpaceStrings.Get("Save directly (NOT RECOMMENDED)"),
+                    Action = () =>
                     {
-                        Anchor = Anchor.Centre,
-                        Origin = Anchor.Centre,
-                        Width = 240,
-                        Text = SpaceStrings.Get("Save directly (NOT RECOMMENDED)"),
-                        Action = () =>
-                        {
-                            Hide();
-                            onDirectSaveRequested?.Invoke();
-                        },
-                    }
-                );
+                        Hide();
+                        onDirectSaveRequested?.Invoke();
+                    },
+                };
+
+                columns = new[]
+                {
+                    new Dimension(GridSizeMode.Relative, 0.2f),
+                    new Dimension(GridSizeMode.Absolute, 10),
+                    new Dimension(GridSizeMode.Relative, 0.2f),
+                    new Dimension(GridSizeMode.Absolute, 10),
+                };
+                buttons = new Drawable[] { cancelButton, null, saveButton, null, directSaveButton };
             }
 
             children.Add(
-                new FillFlowContainer
+                new GridContainer
                 {
+                    Anchor = Anchor.TopCentre,
+                    Origin = Anchor.TopCentre,
                     AutoSizeAxes = Axes.Y,
-                    Direction = FillDirection.Horizontal,
                     RelativeSizeAxes = Axes.X,
-                    Spacing = new Vector2(10),
-                    Children = actionButtons.ToArray(),
+                    Width = showDirectSave ? 1 : 0.5f,
+                    Padding = new MarginPadding { Horizontal = 10, Bottom = 10 },
+                    ColumnDimensions = columns,
+                    RowDimensions = new[] { new Dimension(GridSizeMode.AutoSize) },
+                    Content = new[] { buttons },
                 }
             );
 
@@ -301,6 +302,33 @@ namespace osu.Game.Rulesets.Space.Edit
                 Spacing = new Vector2(10),
                 Children = children.ToArray(),
             };
+        }
+
+        private partial class PickerButton : RoundedButton
+        {
+            public PickerButton(bool secondary = false)
+            {
+                Anchor = Anchor.Centre;
+                Origin = Anchor.Centre;
+                RelativeSizeAxes = Axes.X;
+                Width = 1;
+                SpriteText.AllowMultiline = true;
+                SpriteText.Padding = new MarginPadding { Horizontal = 8 };
+
+                if (secondary)
+                    BackgroundColour = Color4Extensions.FromHex("593790");
+            }
+
+            protected override void Update()
+            {
+                base.Update();
+
+                if (DrawWidth <= SpriteText.Padding.TotalHorizontal)
+                    return;
+
+                SpriteText.MaxWidth = DrawWidth;
+                Height = Math.Max(40, SpriteText.Height + 12);
+            }
         }
 
         private void loadSelector()
