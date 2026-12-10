@@ -300,4 +300,7 @@
   <data name="Direct save failed: {0}">
     <value>Direct save failed: {0}</value>
   </data>
+  <data name="This feature is experimental. Use at your own risk. Continue?">
+    <value>This feature is experimental. Use at your own risk. Continue?</value>
+  </data>
 </root>
