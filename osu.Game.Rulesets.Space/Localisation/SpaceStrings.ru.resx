@@ -301,6 +301,6 @@
     <value>Не удалось сохранить карту напрямую: {0}</value>
   </data>
   <data name="This feature is experimental. Use at your own risk. Continue?">
-    <value>Эта функция экспериментальная. Используйте её на свой страх и риск. Продолжить?</value>
+    <value>Эта экспериментальная функция. Используйте её на свой страх и риск. Продолжить?</value>
   </data>
 </root>
