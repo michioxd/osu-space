@@ -13,91 +13,91 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
   </resheader>
   <data name="GitHub Repository">
-    <value>GitHub Repository</value>
+    <value>GitHub Sayfası</value>
   </data>
   <data name="Check for Updates">
-    <value>Check for Updates</value>
+    <value>Güncellemeleri Kontrol et</value>
   </data>
   <data name="Import Sound Space Plus map (.sspm) (WIP)">
-    <value>Import Sound Space Plus map (.sspm) (WIP)</value>
+    <value>Sound Space Plus mapi içe aktar (.sspm) (WIP)</value>
   </data>
   <data name="Delete all osu!space beatmaps">
-    <value>Delete all osu!space beatmaps</value>
+    <value>Bütün osu!space beatmaplerini sil</value>
   </data>
   <data name="Playfield">
-    <value>Playfield</value>
+    <value>Oyun Alanı</value>
   </data>
   <data name="Enable Grid">
-    <value>Enable Grid</value>
+    <value>Izgarayı Etkinleştir</value>
   </data>
   <data name="Playfield Scale">
-    <value>Playfield Scale</value>
+    <value>Oyun Alanı Büyüklüğü</value>
   </data>
   <data name="Scale of the playfield (higher values = larger playfield)">
-    <value>Scale of the playfield (higher values = larger playfield)</value>
+    <value>Oyun alanı büyüklüğü (daha büyük sayı = daha büyük oyun alanı)</value>
   </data>
   <data name="Show Cursor Trail">
-    <value>Show Cursor Trail</value>
+    <value>İmleç İzini Etkinleştir</value>
   </data>
   <data name="Touch Input Type">
-    <value>Touch Input Type</value>
+    <value>Dokunma Giriş Türü</value>
   </data>
   <data name="Only for touch devices. Relative: Touch input moves the cursor relative to its current position. Absolute: Touch input sets the cursor position directly to the touched position.">
-    <value>Only for touch devices. Relative: Touch input moves the cursor relative to its current position. Absolute: Touch input sets the cursor position directly to the touched position.</value>
+    <value>Sadece dokunmatik cihazlar içindir. Göreceli: İmleci mevcut konumuna bağlı olarak hareket ettirir. Mutlak: İmleci doğrudan dokunulan noktaya yerleştirir.</value>
   </data>
   <data name="Touch Sensitivity">
-    <value>Touch Sensitivity</value>
+    <value>Dokunma Hassaslığı</value>
   </data>
   <data name="Only for touch devices and Touch Input Type is set to Relative. Sensitivity of touch input (higher values = more sensitive).">
-    <value>Only for touch devices and Touch Input Type is set to Relative. Sensitivity of touch input (higher values = more sensitive).</value>
+    <value>Sadece dokunmatik cihazlar ve Göreceli Dokunma Giriş Tipi için. Dokunma girişinin hassaslığı (Daha büyük sayı = daha hassas).</value>
   </data>
   <data name="Use hit circle from selected skin as note">
-    <value>Use hit circle from selected skin as note</value>
+    <value>Seçili temadan vuruş dairesini nota olarak kullanın</value>
   </data>
   <data name="(Experimental) If enabled, the note will be replaced with the hit circle image from the selected skin. Otherwise, the original Rhythia note style will be used.">
-    <value>(Experimental) If enabled, the note will be replaced with the hit circle image from the selected skin. Otherwise, the original Rhythia note style will be used.</value>
+    <value>(Deneysel) Aktifleştirildiğinde, nota seçili temadaki vuruş dairesi ile yer değiştirecek. Aktifleştirilmezse orijinal Rhythia nota stili kullanılacak.</value>
   </data>
   <data name="Notes">
-    <value>Notes</value>
+    <value>Notalar</value>
   </data>
   <data name="Note Color Palette">
-    <value>Note Color Palette</value>
+    <value>Nota Renk Paleti</value>
   </data>
   <data name="Changes the colors of the notes. Some colors extracted from Sound Space Plus (Rhythia)">
-    <value>Changes the colors of the notes. Some colors extracted from Sound Space Plus (Rhythia)</value>
+    <value>Notaların rengini değiştirir. Bazı renkler Sound Space Plus (Rhythia)'dan ayıklandı</value>
   </data>
   <data name="Note Thickness">
-    <value>Note Thickness</value>
+    <value>Nota Kalınlığı</value>
   </data>
   <data name="Thickness of the notes' borders">
-    <value>Thickness of the notes' borders</value>
+    <value>Notaların kenarlıklarının kalınlığı</value>
   </data>
   <data name="Note Corner Radius">
-    <value>Note Corner Radius</value>
+    <value>Nota Kenar Yuvarlaklığı</value>
   </data>
   <data name="Roundness of the notes' corners">
-    <value>Roundness of the notes' corners</value>
+    <value>Notaların kenarlarının yuvarlaklığı</value>
   </data>
   <data name="Note Opacity">
-    <value>Note Opacity</value>
+    <value>Nota Opaklığı</value>
   </data>
   <data name="How opaque/transparent/visible the note appears">
-    <value>How opaque/transparent/visible the note appears</value>
+    <value>Notanın ne kadar opak/şeffaf/görünür olacağını belirler</value>
   </data>
   <data name="Note Scale">
-    <value>Note Scale</value>
+    <value>Nota Büyüklüğü</value>
   </data>
   <data name="The visual size of the notes (doesn't affect hitboxes)">
-    <value>The visual size of the notes (doesn't affect hitboxes)</value>
+    <value>Notaların görünür büyüklüğü (hitboxları etkilemez)</value>
   </data>
   <data name="Note Glow">
-    <value>Note Glow</value>
+    <value>Nota Parlaması</value>
   </data>
   <data name="Enables a glow effect on notes. Best used with 100% background dim and light note colors.">
-    <value>Enables a glow effect on notes. Best used with 100% background dim and light note colors.</value>
+    <value>Notalara parlama efekti verir. En iyi 100% arka plan karartısı ve aydınlık nota renkleri ile kullanılır.</value>
   </data>
   <data name="Glow Strength">
-    <value>Glow Strength</value>
+    <value>Parlama Gücü</value>
   </data>
   <data name="Strength of the glow effect on notes">
     <value>Strength of the glow effect on notes</value>
