@@ -16,7 +16,7 @@
     <value>GitHub Sayfası</value>
   </data>
   <data name="Check for Updates">
-    <value>Güncellemeleri Kontrol et</value>
+    <value>Güncellemeleri Kontrol Et</value>
   </data>
   <data name="Import Sound Space Plus map (.sspm) (WIP)">
     <value>Sound Space Plus mapi içe aktar (.sspm) (WIP)</value>
@@ -163,7 +163,7 @@
     <value>Bütün osu!space beatmapleri silinmek için sıraya girdi.</value>
   </data>
   <data name="New version of osu!space are available!">
-    <value>Osu!space'nin yeni bir sürümü var!</value>
+    <value>osu!space'in yeni bir sürümü var!</value>
   </data>
   <data name="Your current version is {0} and the latest version is {1}. Do you want to download it or visit the release page of this version?">
     <value>Şu an {0} sürümünü kullanıyorsunuz ve en yeni sürüm {1}'dir. En yeni sürümü indirmek veya sürüm sayfasına bakmak ister misiniz?</value>
