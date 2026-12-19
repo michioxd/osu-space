@@ -31,31 +31,31 @@
     <value>Izgarayı Etkinleştir</value>
   </data>
   <data name="Playfield Scale">
-    <value>Oyun Alanı Büyüklüğü</value>
+    <value>Oyun Alanı Ölçeği</value>
   </data>
   <data name="Scale of the playfield (higher values = larger playfield)">
-    <value>Oyun alanı büyüklüğü (daha büyük sayı = daha büyük oyun alanı)</value>
+    <value>Oyun alanının büyüklüğü (daha büyük sayı = daha geniş oyun alanı)</value>
   </data>
   <data name="Show Cursor Trail">
-    <value>İmleç İzini Etkinleştir</value>
+    <value>İmleç İzi Göster</value>
   </data>
   <data name="Touch Input Type">
     <value>Dokunma Giriş Türü</value>
   </data>
   <data name="Only for touch devices. Relative: Touch input moves the cursor relative to its current position. Absolute: Touch input sets the cursor position directly to the touched position.">
-    <value>Sadece dokunmatik cihazlar içindir. Göreceli: İmleci mevcut konumuna bağlı olarak hareket ettirir. Mutlak: İmleci doğrudan dokunulan noktaya yerleştirir.</value>
+    <value>Sadece dokunmatik cihazlar içindir. Göreceli: Dokunmatik girdi imleci mevcut konumuna bağlı olarak hareket ettirir. Mutlak: Dokunmatik girdi imleci doğrudan dokunulan noktaya yerleştirir.</value>
   </data>
   <data name="Touch Sensitivity">
-    <value>Dokunma Hassaslığı</value>
+    <value>Dokunuş Hassasiyeti</value>
   </data>
   <data name="Only for touch devices and Touch Input Type is set to Relative. Sensitivity of touch input (higher values = more sensitive).">
-    <value>Sadece dokunmatik cihazlar ve Göreceli Dokunma Giriş Tipi için. Dokunma girişinin hassaslığı (Daha büyük sayı = daha hassas).</value>
+    <value>Sadece dokunmatik cihazlar ve Göreceli Dokunma Giriş Tipi içindir. Dokunma girişinin hassasiyeti (daha büyük sayı = daha hassas).</value>
   </data>
   <data name="Use hit circle from selected skin as note">
-    <value>Seçili temadan vuruş dairesini nota olarak kullanın</value>
+    <value>Seçili skinden vuruş dairesini nota olarak kullan</value>
   </data>
   <data name="(Experimental) If enabled, the note will be replaced with the hit circle image from the selected skin. Otherwise, the original Rhythia note style will be used.">
-    <value>(Deneysel) Aktifleştirildiğinde, nota seçili temadaki vuruş dairesi ile yer değiştirecek. Aktifleştirilmezse orijinal Rhythia nota stili kullanılacak.</value>
+    <value>(Deneysel) Aktifleştirilirse nota seçili skindeki vuruş dairesi görseli ile değiştirilecek. Aksi halde orijinal Rhythia nota stili kullanılacak.</value>
   </data>
   <data name="Notes">
     <value>Notalar</value>
@@ -85,16 +85,16 @@
     <value>Notanın ne kadar opak/şeffaf/görünür olacağını belirler</value>
   </data>
   <data name="Note Scale">
-    <value>Nota Büyüklüğü</value>
+    <value>Nota Ölçeği</value>
   </data>
   <data name="The visual size of the notes (doesn't affect hitboxes)">
-    <value>Notaların görünür büyüklüğü (hitboxları etkilemez)</value>
+    <value>Notaların görsel büyüklüğü (hitboxları etkilemez)</value>
   </data>
   <data name="Note Glow">
     <value>Nota Parlaması</value>
   </data>
   <data name="Enables a glow effect on notes. Best used with 100% background dim and light note colors.">
-    <value>Notalara parlama efekti verir. En iyi 100% arka plan karartısı ve aydınlık nota renkleri ile kullanılır.</value>
+    <value>Notalara parlama efekti verir. En iyi 100% arka plan karartması ve açık nota renkleri ile kullanılır.</value>
   </data>
   <data name="Glow Strength">
     <value>Parlama Gücü</value>
@@ -121,13 +121,13 @@
     <value>Karartma Uzunluğu</value>
   </data>
   <data name="Percentage of the spawn distance that notes take to fade from invisible to fully opaque">
-    <value>Notaların şeffaflıktan tamamen görünür olmasını sağlayan uzaklığın yüzdesi</value>
+    <value>Notaların şeffaflıktan tamamen opak olana kadar aldığı belirme mesafesinin yüzdesi</value>
   </data>
   <data name="Do not push back">
     <value>Geri itmeyin</value>
   </data>
   <data name="While enabled, notes will go past the grid when you miss, instead of always vanishing 0.2 units past the grid">
-    <value>Aktifleştirildiğinde, notaları ıskaladığınız zaman ızgaradan 0.2 ünit sonra kaybolmak yerine ızgaranın üzerinden geçecektir</value>
+    <value>Aktifken ıskaladığınız notalar her zaman 0.2 birim ızgara dışında kaybolmak yerine ızgaradan dışarı gidecektir</value>
   </data>
   <data name="Half ghost">
     <value>Yarı hayalet</value>
@@ -178,7 +178,7 @@
     <value>İptal</value>
   </data>
   <data name="Delete all osu!space beatmaps?">
-    <value>Bütün osu!space beatmaplerini silmek ister misiniz?</value>
+    <value>Tüm osu!space beatmapleri silinsin mi?</value>
   </data>
   <data name="Are you sure you want to delete all osu!space beatmaps? This action cannot be undone.">
     <value>Bütün osu!space beatmaplerini silmek istediğinizden emin misiniz? Bu eylem geri alınamaz.</value>
@@ -187,7 +187,7 @@
     <value>Bütün Beatmapleri Sil</value>
   </data>
   <data name="Lemme think again...">
-    <value>Dur da biraz daha düşüneyim...</value>
+    <value>Dur biraz daha düşüneyim...</value>
   </data>
   <data name="Please select a folder containing .sspm files">
     <value>Lütfen .sspm dosyaları içeren bir klasör seçin</value>
@@ -301,6 +301,6 @@
     <value>Direkt kayıt başarısız oldu: {0}</value>
   </data>
   <data name="This feature is experimental. Use at your own risk. Continue?">
-    <value>Bu özellik deneyseldir. Kendi sorumluluğunuzda kullanın. Devam etmek ister misiniz?</value>
+    <value>Bu özellik deneyseldir. Kendi sorumluluğunuzda kullanın. Devam edilsin mi?</value>
   </data>
 </root>
